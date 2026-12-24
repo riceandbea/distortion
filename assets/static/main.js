@@ -7,6 +7,26 @@ const transformationSelect = document.getElementById("transformation");
 const submitButton = document.getElementById("submit-button");
 const statusMessage = document.getElementById("status");
 const errorMessage = document.getElementById("error");
+const themeToggle = document.getElementById("theme-toggle");
+
+function updateThemeToggle(theme) {
+    const isDark = theme === "dark";
+    themeToggle.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} mode`);
+    themeToggle.setAttribute("aria-pressed", String(isDark));
+}
+
+function setTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    updateThemeToggle(theme);
+    localStorage.setItem("theme", theme);
+}
+
+updateThemeToggle(document.documentElement.dataset.theme);
+
+themeToggle.addEventListener("click", () => {
+    const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    setTheme(nextTheme);
+});
 
 fileInput.addEventListener("change", () => {
     fileLabel.textContent = fileInput.files.length > 0

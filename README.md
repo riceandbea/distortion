@@ -48,7 +48,6 @@
 <!-- ABOUT THE PROJECT -->
 ## About The Project
 
-
 Distortion is a web-based tool designed for manipulating images. It offers a user-friendly interface to apply various transformations to images.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>

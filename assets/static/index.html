@@ -5,18 +5,100 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Distortion</title>
     <link rel="icon" href="icon.png" type="image/png">
+    <script>
+        (() => {
+            const theme = localStorage.getItem("theme");
+            document.documentElement.dataset.theme = theme === "light" ? "light" : "dark";
+        })();
+    </script>
     <style>
+        :root {
+            color-scheme: light;
+            --page-bg: #f0f0f0;
+            --text-color: #212529;
+            --form-bg: #fff;
+            --border-color: #ccc;
+            --upload-border: #ccc;
+            --upload-hover-border: #007bff;
+            --button-bg: #007bff;
+            --button-hover-bg: #0056b3;
+            --link-color: #0056b3;
+            --control-bg: #fff;
+            --control-border: #ccc;
+            --focus-ring: rgba(0, 123, 255, 0.35);
+        }
+
+        :root[data-theme="dark"] {
+            color-scheme: dark;
+            --page-bg: #121212;
+            --text-color: #f1f1f1;
+            --form-bg: #1e1e1e;
+            --border-color: #444;
+            --upload-border: #666;
+            --upload-hover-border: #63a4ff;
+            --button-bg: #0d6efd;
+            --button-hover-bg: #3d8bfd;
+            --link-color: #8ab4f8;
+            --control-bg: #292929;
+            --control-border: #555;
+            --focus-ring: rgba(138, 180, 248, 0.45);
+        }
+
         body {
             font-family: Arial, sans-serif;
             text-align: center;
-            background-color: #f0f0f0;
+            background-color: var(--page-bg);
+            color: var(--text-color);
+        }
+
+        .theme-toggle {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            margin: 0;
+            padding: 9px;
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            background-color: var(--form-bg);
+            color: var(--text-color);
+        }
+
+        .theme-toggle:hover {
+            background-color: var(--control-bg);
+        }
+
+        .theme-toggle svg {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 1.8;
+        }
+
+        .sun-icon {
+            display: none;
+        }
+
+        :root[data-theme="dark"] .moon-icon {
+            display: none;
+        }
+
+        :root[data-theme="dark"] .sun-icon {
+            display: block;
         }
 
         form {
-            margin: 50px auto;
+            margin: 66px auto 50px;
             padding: 20px;
-            border: 1px solid #ccc;
-            background-color: #fff;
+            border: 1px solid var(--border-color);
+            background-color: var(--form-bg);
             max-width: 400px;
             box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
         }
@@ -26,14 +108,14 @@
         }
 
         .file-upload-box {
-            border: 2px dashed #ccc;
+            border: 2px dashed var(--upload-border);
             padding: 20px;
             margin: 10px 0;
             cursor: pointer;
         }
 
         .file-upload-box:hover {
-            border-color: #007bff;
+            border-color: var(--upload-hover-border);
         }
 
         .file-upload-box label {
@@ -44,24 +126,33 @@
             margin: 10px 0;
             padding: 5px;
             width: 100%;
+            border: 1px solid var(--control-border);
+            background-color: var(--control-bg);
+            color: var(--text-color);
         }
 
         button {
             margin: 15px 0;
             padding: 10px 20px;
-            background-color: #007bff;
+            background-color: var(--button-bg);
             color: #fff;
             border: none;
             cursor: pointer;
         }
 
         button:hover {
-            background-color: #0056b3;
+            background-color: var(--button-hover-bg);
         }
 
         button:disabled {
             cursor: wait;
             opacity: 0.65;
+        }
+
+        button:focus-visible,
+        select:focus-visible {
+            outline: 3px solid var(--focus-ring);
+            outline-offset: 2px;
         }
 
         footer {
@@ -90,7 +181,7 @@
 
         .footer-links a {
             text-decoration: none;
-            color: #0056b3;
+            color: var(--link-color);
         }
 
         .footer-disclaimer {
@@ -102,6 +193,15 @@
     <script src="main.js" defer></script>
 </head>
 <body>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="true">
+        <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.2 15.5A8.5 8.5 0 0 1 8.5 3.8 8.5 8.5 0 1 0 20.2 15.5Z"></path>
+        </svg>
+        <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+        </svg>
+    </button>
     <form id="transform-form">
         <div class="file-upload-box">
             <label for="image" id="file-label">Upload Image</label>
