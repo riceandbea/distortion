@@ -12,6 +12,7 @@
 <br />
 <div align="center">
   <a href="https://github.com/riceandbea/distortion">
+    <img src="./assets/static/icon.png" alt="Logo" width="80" height="80">
   </a>
 
 <h3 align="center">Distortion</h3>
