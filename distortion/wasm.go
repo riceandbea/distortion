@@ -17,8 +17,17 @@ func TransformImage(data []byte, transformationName string) ([]byte, string, err
 	if err != nil {
 		return nil, "", fmt.Errorf("could not decode image: %w", err)
 	}
+
 	if format != "jpeg" && format != "png" {
 		return nil, "", fmt.Errorf("%w: %s", errUnsupportedImageFormat, format)
+	}
+
+	if format == "jpeg" {
+		orientation, err := jpegOrientation(data)
+		if err != nil {
+			return nil, "", fmt.Errorf("could not read JPEG orientation: %w", err)
+		}
+		img = orientImage(img, orientation)
 	}
 
 	service := NewService()
