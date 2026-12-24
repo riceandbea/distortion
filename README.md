@@ -60,25 +60,26 @@ Distortion is a web-based tool designed for manipulating images. It offers a use
 
 ### Running locally
 
-You can run the project with either Go or Docker. Please note that this assumes you already have Go or Docker installed.
+The app processes images entirely in your browser. Build the WebAssembly module
+and serve the static files from a local HTTP server (opening `index.html` as a
+`file://` URL is not supported):
 
-**Go**
 ```bash
-go run main.go server
+mkdir -p dist
+cp assets/static/index.html assets/static/main.js assets/static/icon.png dist/
+GOOS=js GOARCH=wasm go build -o dist/main.wasm ./cmd/wasm
+goroot="$(go env GOROOT)"
+if [ -f "$goroot/lib/wasm/wasm_exec.js" ]; then
+  cp "$goroot/lib/wasm/wasm_exec.js" dist/wasm_exec.js
+else
+  cp "$goroot/misc/wasm/wasm_exec.js" dist/wasm_exec.js
+fi
+python3 -m http.server 8000 --directory dist
 ```
 
+Then open <http://localhost:8000>. Processing is local; image bytes are not
+uploaded.
 
-**Docker**
-```bash
-docker build -t distortion-img .
-docker run --network host -d --name distortion-cont -p 8080:8080 distortion-img
-```
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
-
-
-<!-- CONTRIBUTING -->
 ## Contributing
 
 Contributions are what make the open source community such an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.

@@ -17,9 +17,6 @@ const (
 	pixelate transformationType = "pixelate"
 	jokerize transformationType = "jokerize"
 	chuuify  transformationType = "chuuify"
-
-	jokerPath = "assets/transform/joker.png"
-	chuuPath  = "assets/transform/chuu.png"
 )
 
 func newTransformationType(tt string) transformationType {
