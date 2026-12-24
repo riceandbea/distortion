@@ -31,54 +31,55 @@
 
 
 
-<!-- TABLE OF CONTENTS -->
-<details>
-  <summary>Table of Contents</summary>
-  <ol>
-    <li>
-      <a href="#about-the-project">About The Project</a>
-    </li>
-    <li><a href="#usage">Usage</a></li>
-    <li><a href="#contributing">Contributing</a></li>
-    <li><a href="#license">License</a></li>
-  </ol>
-</details>
-
-
-
-<!-- ABOUT THE PROJECT -->
 ## About The Project
 
-Distortion is a web-based tool designed for manipulating images. It offers a user-friendly interface to apply various transformations to images.
+Distortion is a browser-based image manipulation tool built with Go and WebAssembly. It lets you apply different transformations to images directly in your browser.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 
 
-<!-- Usage -->
+## Privacy
+
+All image processing happens locally in your browser. **Your images are never uploaded or sent to a server.**
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+
+
 ## Usage
 
-### Running locally
+### Online
 
-The app processes images entirely in your browser. Build the WebAssembly module
-and serve the static files from a local HTTP server (opening `index.html` as a
-`file://` URL is not supported):
+Visit [Distortion](https://riceandbea.github.io/distortion/) to use the app.
 
-```bash
+### Run locally
+
+You need Go installed. Build the WebAssembly module and serve the static files using a local HTTP server:
+
+```zsh
 mkdir -p dist
 cp assets/static/index.html assets/static/main.js assets/static/icon.png dist/
+
 GOOS=js GOARCH=wasm go build -o dist/main.wasm ./cmd/wasm
+
 goroot="$(go env GOROOT)"
 if [ -f "$goroot/lib/wasm/wasm_exec.js" ]; then
   cp "$goroot/lib/wasm/wasm_exec.js" dist/wasm_exec.js
 else
   cp "$goroot/misc/wasm/wasm_exec.js" dist/wasm_exec.js
 fi
+
 python3 -m http.server 8000 --directory dist
 ```
 
-Then open <http://localhost:8000>. Processing is local; image bytes are not
-uploaded.
+Then open http://localhost:8000.
+
+Opening index.html directly using file:// is not supported.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+
 
 ## Contributing
 
@@ -97,7 +98,6 @@ Don't forget to give the project a star! Thanks again!
 
 
 
-<!-- LICENSE -->
 ## License
 
 Distributed under the GNU Affero General Public License v3.0. See `LICENSE` for more information.
