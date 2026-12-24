@@ -21,7 +21,7 @@
     App for image manipulation
     <br />
     <br />
-    <a href="">View Demo</a>
+    <a href="https://riceandbea.github.io/distortion/">View Website</a>
     ·
     <a href="https://github.com/riceandbea/distortion/issues/new?labels=bug&template=bug-report---.md">Report Bug</a>
     ·
